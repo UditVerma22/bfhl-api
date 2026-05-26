@@ -14,7 +14,7 @@ import com.bajaj.bfhl.service.BfhlService;
 import org.springframework.web.bind.annotation.CrossOrigin;
 
 @RestController
-@RequestMapping("/bfhl")
+@RequestMapping("/api")
 @CrossOrigin(origins = "*")
 public class BfhlController {
 
@@ -24,8 +24,12 @@ public class BfhlController {
     public BfhlController(BfhlService bfhlService) {
         this.bfhlService = bfhlService;
     }
+    @GetMapping("/health")
+    public ResponseEntity<String> health() {
+        return ResponseEntity.ok("ok");
+    }
 
-    @PostMapping
+    @PostMapping("/bfhl")
     public ResponseEntity<BfhlResponse> processData(@RequestBody BfhlRequest request) {
         try {
             BfhlResponse response = bfhlService.processRequest(request);
@@ -39,3 +43,4 @@ public class BfhlController {
         }
     }
 }
+
